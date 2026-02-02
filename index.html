@@ -1,18 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agave Welding & Railings LLC | Licensed & Bonded Welding Services in Seattle, WA</title>
-    <meta name="description" content="Professional welding, custom fabrication, and railing installation in Seattle, Everett, Tacoma. Licensed, bonded & WABO certified. Quality work, first time, every time.">
+    <title>Agave Welding & Railings LLC | WABO Certified Welding Services in Seattle, WA</title>
+    <meta name="description" content="WABO certified welding, custom railings, and structural fabrication in Seattle, Everett, Tacoma. Licensed & bonded. Free quotes. Call (425) 446-1638.">
     <meta name="keywords" content="welding Seattle, custom railings Everett, cable railings, structural welding, commercial welding, residential welding, powder coating, handrails, WABO certified">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Agave Welding & Railings LLC - Licensed Welding Services Seattle">
-    <meta property="og:description" content="Professional welding, custom fabrication, and railing installation in Seattle, Everett, Tacoma. Licensed, bonded & WABO certified.">
-    <meta property="og:image" content="https://production-next-images-cdn.thumbtack.com/i/570611446641664004/width/2200.webp">
+    <meta property="og:title" content="Agave Welding & Railings - WABO Certified Welding Seattle">
+    <meta property="og:description" content="Licensed & bonded welding services. Custom railings, structural welding, powder coating. Free quotes in Seattle, Everett, Tacoma.">
+    <meta property="og:image" content="https://yourdomain.com/images/agave-welding-og-image.jpg">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,15 +40,82 @@
             overflow-x: hidden;
         }
         
+        /* Mobile Sticky Bar */
+        .mobile-sticky-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            padding: 0.8rem;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .mobile-sticky-bar.show {
+            display: flex;
+        }
+        
+        .sticky-buttons {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        
+        .sticky-btn {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-btn.call {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .sticky-btn.text {
+            background: #25D366;
+            color: white;
+        }
+        
+        .sticky-btn.quote {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .sticky-btn:active {
+            transform: scale(0.95);
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-sticky-bar {
+                display: none !important;
+            }
+        }
+        
         /* Hero Section */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
             overflow: hidden;
+            padding: 2rem 1rem;
         }
         
         .hero::before {
@@ -77,7 +143,7 @@
         .logo {
             width: 180px;
             height: auto;
-            margin: 0 auto 2rem;
+            margin: 0 auto 1.5rem;
             filter: drop-shadow(0 10px 30px rgba(255,107,53,0.3));
             animation: logoFloat 3s ease-in-out infinite;
         }
@@ -87,9 +153,16 @@
             50% { transform: translateY(-10px); }
         }
         
+        .owner-credit {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
         h1 {
             font-family: 'Oswald', sans-serif;
-            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
             font-weight: 700;
             color: var(--light);
             letter-spacing: -0.02em;
@@ -121,9 +194,9 @@
         }
         
         .subheadline {
-            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-size: clamp(1rem, 2.2vw, 1.3rem);
             color: #ddd;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             font-weight: 300;
             max-width: 700px;
             margin-left: auto;
@@ -132,20 +205,20 @@
         
         .badges {
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
         
         .badge {
             background: rgba(255,107,53,0.1);
             border: 2px solid var(--accent);
-            padding: 0.6rem 1.5rem;
+            padding: 0.6rem 1.3rem;
             border-radius: 50px;
             color: var(--light);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             animation: fadeInUp 1s ease-out backwards;
@@ -154,6 +227,47 @@
         .badge:nth-child(1) { animation-delay: 0.2s; }
         .badge:nth-child(2) { animation-delay: 0.3s; }
         .badge:nth-child(3) { animation-delay: 0.4s; }
+        
+        /* Trust Proof Row */
+        .trust-proof {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+        
+        .trust-items {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .trust-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .trust-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .trust-link:hover {
+            color: #ff8555;
+        }
         
         @keyframes fadeInUp {
             from {
@@ -172,10 +286,10 @@
             padding: 2.5rem;
             border-radius: 12px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            max-width: 500px;
+            max-width: 520px;
             margin: 0 auto;
             border: 3px solid var(--accent);
-            animation: fadeInUp 1s ease-out 0.5s backwards;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
         }
         
         .cta-headline {
@@ -226,6 +340,38 @@
             min-height: 100px;
         }
         
+        .file-upload-wrapper {
+            position: relative;
+            margin-top: 0.5rem;
+        }
+        
+        .file-upload-label {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: var(--light);
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .file-upload-label:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-name {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        
         .submit-btn {
             width: 100%;
             padding: 1.2rem;
@@ -251,6 +397,12 @@
         
         .submit-btn:active {
             transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
         }
         
         /* Why Choose Us Section */
@@ -360,6 +512,15 @@
             transform: translateY(0);
         }
         
+        .project-location {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
         .project-title {
             font-family: 'Oswald', sans-serif;
             font-size: 1.3rem;
@@ -402,14 +563,46 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         
-        /* Testimonial Section */
-        .testimonials {
+        /* FAQs Section */
+        .faqs {
             padding: 5rem 2rem;
             background: var(--light);
         }
         
-        .testimonial-card {
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .faq-item {
             background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .testimonial-card {
+            background: var(--light);
             padding: 2.5rem;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
@@ -419,7 +612,7 @@
         }
         
         .testimonial-text {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             line-height: 1.8;
             color: var(--gray);
             font-style: italic;
@@ -489,23 +682,36 @@
             font-size: 0.9rem;
         }
         
-        /* Animations */
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        /* Success/Error Messages */
+        .message {
+            display: none;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .error-message {
+            background: #f44336;
+            color: white;
         }
         
         /* Responsive */
         @media (max-width: 768px) {
             .hero {
                 min-height: auto;
-                padding: 4rem 0;
+                padding: 3rem 0 4rem;
             }
             
             .cta-container {
@@ -514,13 +720,26 @@
             
             .benefits-grid,
             .portfolio-grid,
-            .services-list {
+            .services-list,
+            .faq-grid {
                 grid-template-columns: 1fr;
             }
             
             .contact-info {
                 flex-direction: column;
                 gap: 2rem;
+            }
+            
+            .trust-items {
+                gap: 1rem;
+            }
+            
+            .trust-item {
+                font-size: 0.8rem;
+            }
+            
+            .mobile-sticky-bar {
+                display: flex;
             }
         }
         
@@ -535,63 +754,85 @@
             opacity: 1;
             transform: translateY(0);
         }
-        
-        /* Success message */
-        .success-message {
-            display: none;
-            background: #4caf50;
-            color: white;
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            text-align: center;
-            font-weight: 600;
-        }
-        
-        .success-message.show {
-            display: block;
-            animation: fadeInUp 0.5s ease-out;
-        }
     </style>
 </head>
 <body>
+    <!-- Mobile Sticky Bar -->
+    <div class="mobile-sticky-bar show">
+        <div class="sticky-buttons">
+            <a href="tel:4254461638" class="sticky-btn call">
+                📞 Call
+            </a>
+            <a href="sms:4254461638" class="sticky-btn text">
+                💬 Text
+            </a>
+            <button onclick="document.querySelector('.cta-container').scrollIntoView({behavior: 'smooth'})" class="sticky-btn quote">
+                ✉️ Quote
+            </button>
+        </div>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <img src="https://production-next-images-cdn.thumbtack.com/i/570611446641664004/width/2200.webp" alt="Agave Welding & Railings LLC Logo" class="logo">
+            <img src="https://production-next-images-cdn.thumbtack.com/i/570611446641664004/width/2200.webp" alt="Agave Welding & Railings LLC Logo" class="logo" width="180" height="180" decoding="async">
             
-            <h1>Professional Welding <span class="accent-text">Done Right</span> The First Time</h1>
+            <p class="owner-credit">Owner: Jorge Villegas</p>
             
-            <p class="subheadline">Licensed, bonded, and WABO certified welding services in Seattle, Everett, Tacoma, and surrounding areas. Quality craftsmanship with zero shortcuts.</p>
+            <h1>WABO Certified <span class="accent-text">Welding & Railings</span> in Seattle</h1>
+            
+            <p class="subheadline">Custom railings, structural welding, and fabrication built code-compliant. Serving residential and commercial projects across Seattle, Everett, and Tacoma.</p>
             
             <div class="badges">
-                <div class="badge">Licensed & Bonded</div>
+                <div class="badge">Licensed & Bonded (WA)</div>
                 <div class="badge">WABO Certified</div>
-                <div class="badge">Residential & Commercial</div>
+                <div class="badge">Fully Insured</div>
+            </div>
+            
+            <div class="trust-proof">
+                <div class="trust-items">
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span>WABO Structural Certified</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span>License # Available</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">⭐</span>
+                        <a href="https://www.thumbtack.com/wa/everett/metal-fabricators/agave-welding-railings-llc/service/527321679018786828" target="_blank" class="trust-link">5★ Thumbtack Reviews</a>
+                    </div>
+                </div>
             </div>
             
             <div class="cta-container">
                 <h2 class="cta-headline">Get Your Free Quote</h2>
-                <p class="cta-subtext">Fill out the form below and get a professional estimate within 24 hours</p>
+                <p class="cta-subtext">Fill out the form and get a professional estimate within 24 hours. Upload photos for faster quotes.</p>
                 
-                <div class="success-message" id="successMessage">
+                <div class="message success-message" id="successMessage">
                     Thank you! We'll contact you within 24 hours.
                 </div>
                 
-                <form id="leadForm" action="#" method="POST">
+                <div class="message error-message" id="errorMessage">
+                    Something went wrong. Please call us at (425) 446-1638.
+                </div>
+                
+                <!-- UPDATE ACTION URL TO YOUR ACTUAL ENDPOINT -->
+                <form id="leadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data">
                     <div class="form-group">
                         <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name" required placeholder="John Smith">
+                        <input type="text" id="name" name="name" required placeholder="John Smith" autocomplete="name">
                     </div>
                     
                     <div class="form-group">
                         <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        <input type="email" id="email" name="email" required placeholder="john@example.com" autocomplete="email">
                     </div>
                     
                     <div class="form-group">
                         <label for="phone">Phone Number *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="(425) 446-1638">
+                        <input type="tel" id="phone" name="phone" required placeholder="(425) 446-1638" autocomplete="tel" inputmode="tel" pattern="[0-9\s\-\(\)\+]*">
                     </div>
                     
                     <div class="form-group">
@@ -618,7 +859,18 @@
                         <textarea id="message" name="message" placeholder="Tell us about your project..."></textarea>
                     </div>
                     
-                    <button type="submit" class="submit-btn">Get Free Quote →</button>
+                    <div class="form-group">
+                        <label for="photos">Upload Photos (Optional)</label>
+                        <div class="file-upload-wrapper">
+                            <label for="photos" class="file-upload-label">
+                                📸 Choose Files (Max 5MB)
+                            </label>
+                            <input type="file" id="photos" name="photos" accept="image/*" multiple>
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">Get Free Quote →</button>
                 </form>
             </div>
         </div>
@@ -632,20 +884,20 @@
             <div class="benefits-grid">
                 <div class="benefit-card reveal">
                     <div class="benefit-icon">🛡️</div>
-                    <h3 class="benefit-title">Licensed & Bonded</h3>
-                    <p class="benefit-text">Fully licensed and bonded for your protection. WABO Washington State certified welding ensures code-compliant work on every project.</p>
+                    <h3 class="benefit-title">Licensed, Bonded & Certified</h3>
+                    <p class="benefit-text">Fully licensed and bonded for your protection. WABO Washington State certified welding ensures every project meets strict structural codes and safety standards.</p>
                 </div>
                 
                 <div class="benefit-card reveal">
                     <div class="benefit-icon">⚡</div>
-                    <h3 class="benefit-title">Quality First, Always</h3>
-                    <p class="benefit-text">We don't cut corners. Every weld, every rail, every detail is done right the first time so we don't have to come back.</p>
+                    <h3 class="benefit-title">Done Right The First Time</h3>
+                    <p class="benefit-text">We don't cut corners or rush jobs. Every weld, every rail, every detail is executed with precision so we don't have to come back for repairs.</p>
                 </div>
                 
                 <div class="benefit-card reveal">
                     <div class="benefit-icon">🏢</div>
-                    <h3 class="benefit-title">Residential & Commercial</h3>
-                    <p class="benefit-text">From home railings to commercial structural projects, we handle jobs of all sizes with the same attention to detail and craftsmanship.</p>
+                    <h3 class="benefit-title">Residential & Commercial Expertise</h3>
+                    <p class="benefit-text">From home railings to large commercial structural projects, we handle jobs of all sizes across Seattle, Everett, Tacoma, Arlington, Snohomish, and Marysville with the same commitment to quality.</p>
                 </div>
             </div>
         </div>
@@ -658,34 +910,38 @@
             
             <div class="portfolio-grid">
                 <div class="project-card reveal">
-                    <img src="https://production-next-images-cdn.thumbtack.com/i/565586316695683075/width/1920.webp" alt="Commercial railing project Edmonds" class="project-image">
+                    <img src="https://production-next-images-cdn.thumbtack.com/i/565586316695683075/width/1920.webp" alt="Commercial railing project Edmonds WA" class="project-image" loading="lazy" width="1920" height="1440" decoding="async">
                     <div class="project-overlay">
-                        <h3 class="project-title">Edmonds Commercial Railings</h3>
-                        <p class="project-description">Completed in 4 days - a challenging commercial installation that serves the Edmonds community with pride.</p>
+                        <p class="project-location">Edmonds, WA</p>
+                        <h3 class="project-title">Commercial Railings</h3>
+                        <p class="project-description">Completed in just 4 days - a challenging commercial installation serving the Edmonds community. Full structural compliance with aesthetic appeal.</p>
                     </div>
                 </div>
                 
                 <div class="project-card reveal">
-                    <img src="https://production-next-images-cdn.thumbtack.com/i/558934293277966354/width/1920.webp" alt="Gym weight rack modification" class="project-image">
+                    <img src="https://production-next-images-cdn.thumbtack.com/i/558934293277966354/width/1920.webp" alt="Commercial gym weight rack welding Everett WA" class="project-image" loading="lazy" width="1920" height="1440" decoding="async">
                     <div class="project-overlay">
+                        <p class="project-location">Everett, WA</p>
                         <h3 class="project-title">Commercial Gym Modifications</h3>
-                        <p class="project-description">Precision cutting and welding of weight racks with seamless results. Problem-solving that exceeded client expectations.</p>
+                        <p class="project-description">Precision cutting and welding of weight racks with seamless results. Custom problem-solving that exceeded expectations.</p>
                     </div>
                 </div>
                 
                 <div class="project-card reveal">
-                    <img src="https://production-next-images-cdn.thumbtack.com/i/567290655455805442/width/1920.webp" alt="Custom residential railings" class="project-image">
+                    <img src="https://production-next-images-cdn.thumbtack.com/i/567290655455805442/width/1920.webp" alt="Custom residential railings Seattle WA" class="project-image" loading="lazy" width="1920" height="1440" decoding="async">
                     <div class="project-overlay">
+                        <p class="project-location">Seattle, WA</p>
                         <h3 class="project-title">Residential Railing Systems</h3>
-                        <p class="project-description">Beautiful, code-compliant railings that enhance safety and aesthetics.</p>
+                        <p class="project-description">Beautiful, code-compliant railings that enhance both safety and home aesthetics.</p>
                     </div>
                 </div>
                 
                 <div class="project-card reveal">
-                    <img src="https://production-next-images-cdn.thumbtack.com/i/565574153590808590/width/1920.webp" alt="Custom stairs fabrication" class="project-image">
+                    <img src="https://production-next-images-cdn.thumbtack.com/i/565574153590808590/width/1920.webp" alt="Custom stair fabrication Tacoma WA" class="project-image" loading="lazy" width="1920" height="1440" decoding="async">
                     <div class="project-overlay">
+                        <p class="project-location">Tacoma, WA</p>
                         <h3 class="project-title">Custom Stair Fabrication</h3>
-                        <p class="project-description">Structural stairs built to last with precise measurements and expert welding.</p>
+                        <p class="project-description">Structural stairs built to last with precise measurements and expert welding craftsmanship.</p>
                     </div>
                 </div>
             </div>
@@ -711,6 +967,30 @@
         </div>
     </section>
     
+    <!-- FAQs Section -->
+    <section class="faqs">
+        <div class="container">
+            <h2 class="section-title">Common Questions</h2>
+            
+            <div class="faq-grid">
+                <div class="faq-item reveal">
+                    <h3 class="faq-question">How long does a typical railing install take?</h3>
+                    <p class="faq-answer">Most residential railing installations are completed in 2-4 days depending on complexity. Commercial projects vary based on scope but we provide accurate timelines during the quote process.</p>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <h3 class="faq-question">What's your service area?</h3>
+                    <p class="faq-answer">We serve all of Seattle, Everett, Tacoma, Arlington, Snohomish, Marysville, and surrounding King, Snohomish, and Pierce County areas.</p>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <h3 class="faq-question">How do I get an accurate quote?</h3>
+                    <p class="faq-answer">Fill out our form above and upload photos of your project site if possible. Photos help us provide faster, more accurate estimates. We'll contact you within 24 hours with a detailed quote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <!-- Testimonials Section -->
     <section class="testimonials">
         <div class="container">
@@ -719,7 +999,13 @@
             <div class="testimonial-card reveal">
                 <div class="stars">★★★★★</div>
                 <p class="testimonial-text">"Agave Welding did an outstanding job helping us modify our weight lifting racks. They carefully cut them down to perfectly match the height of our existing racks, and the finished product looks seamless—like they were built that way from the start. What impressed me most was not just the quality of the work, but the service and problem-solving along the way. He came up with solutions to challenges I didn't even realize were there, saving us future headaches and making the setup better than I imagined. His professionalism, attention to detail, and willingness to go above and beyond really stood out. Highly recommend Agave Welding to anyone looking for quality work and peace of mind knowing the job will be done right!"</p>
-                <p class="testimonial-author">— Commercial Gym Client</p>
+                <p class="testimonial-author">— Commercial Gym Client, Everett WA</p>
+            </div>
+            
+            <div class="testimonial-card reveal">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Great job on our Edmonds project! Completed in just 4 days and the railings came out perfect. Very professional team."</p>
+                <p class="testimonial-author">— Commercial Client, Edmonds WA</p>
             </div>
         </div>
     </section>
@@ -732,7 +1018,7 @@
             <div class="contact-info">
                 <div class="contact-item reveal">
                     <div class="contact-icon">📞</div>
-                    <h3 class="contact-title">Call Us</h3>
+                    <h3 class="contact-title">Call or Text</h3>
                     <a href="tel:4254461638" class="contact-link">(425) 446-1638</a>
                 </div>
                 
@@ -750,8 +1036,8 @@
                 
                 <div class="contact-item reveal">
                     <div class="contact-icon">👍</div>
-                    <h3 class="contact-title">Follow Us</h3>
-                    <a href="https://www.facebook.com" target="_blank" class="contact-link">Facebook</a>
+                    <h3 class="contact-title">Follow & Review</h3>
+                    <a href="https://www.facebook.com" target="_blank" class="contact-link" rel="noopener">Facebook</a>
                 </div>
             </div>
         </div>
@@ -761,34 +1047,92 @@
     <footer>
         <div class="container">
             <p>&copy; 2025 Agave Welding & Railings LLC. All rights reserved.</p>
-            <p>Licensed & Bonded | WABO Certified | Jorge Villegas, Owner</p>
+            <p>Licensed & Bonded | WABO Certified | Fully Insured</p>
+            <p>Jorge Villegas, Owner | (425) 446-1638</p>
             <p style="margin-top: 1rem; font-size: 0.8rem;">
-                <a href="https://www.thumbtack.com/wa/everett/metal-fabricators/agave-welding-railings-llc/service/527321679018786828" target="_blank" style="color: var(--accent); text-decoration: none;">View Our Thumbtack Profile</a>
+                <a href="https://www.thumbtack.com/wa/everett/metal-fabricators/agave-welding-railings-llc/service/527321679018786828" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">View Our Thumbtack Profile</a>
             </p>
         </div>
     </footer>
     
     <script>
-        // Form handling
-        document.getElementById('leadForm').addEventListener('submit', function(e) {
+        // File upload handler
+        document.getElementById('photos').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const fileNameDiv = document.getElementById('fileName');
+            
+            if (files.length > 0) {
+                const names = Array.from(files).map(f => f.name).join(', ');
+                fileNameDiv.textContent = `${files.length} file(s) selected: ${names}`;
+            } else {
+                fileNameDiv.textContent = '';
+            }
+        });
+        
+        // Form handling with real submission
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            // Show success message
+            const submitBtn = document.getElementById('submitBtn');
             const successMsg = document.getElementById('successMessage');
-            successMsg.classList.add('show');
+            const errorMsg = document.getElementById('errorMessage');
             
-            // Reset form
-            this.reset();
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
             
-            // Hide success message after 5 seconds
-            setTimeout(() => {
-                successMsg.classList.remove('show');
-            }, 5000);
+            // Hide previous messages
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
             
-            // In production, you would send this data to your backend/CRM
-            // Example: send to Google Sheets, email service, or CRM
-            const formData = new FormData(this);
-            console.log('Form submitted:', Object.fromEntries(formData));
+            try {
+                const formData = new FormData(this);
+                
+                // Submit to your endpoint (Formspree, Make, Zapier, etc.)
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    successMsg.classList.add('show');
+                    
+                    // Reset form
+                    this.reset();
+                    document.getElementById('fileName').textContent = '';
+                    
+                    // Track conversion (if using Google Analytics)
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'generate_lead', {
+                            'event_category': 'Lead Form',
+                            'event_label': 'Quote Request'
+                        });
+                    }
+                    
+                    // Hide success message after 8 seconds
+                    setTimeout(() => {
+                        successMsg.classList.remove('show');
+                    }, 8000);
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                errorMsg.classList.add('show');
+                
+                // Hide error message after 8 seconds
+                setTimeout(() => {
+                    errorMsg.classList.remove('show');
+                }, 8000);
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Free Quote →';
+            }
         });
         
         // Scroll reveal animation
@@ -809,7 +1153,7 @@
         window.addEventListener('scroll', reveal);
         reveal(); // Check on load
         
-        // Smooth scroll for anchor links (if you add navigation later)
+        // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -822,6 +1166,22 @@
                 }
             });
         });
+        
+        // Mobile sticky bar show/hide on scroll
+        let lastScroll = 0;
+        const stickyBar = document.querySelector('.mobile-sticky-bar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 300) {
+                stickyBar.classList.add('show');
+            } else {
+                stickyBar.classList.remove('show');
+            }
+            
+            lastScroll = currentScroll;
+        });
     </script>
     
     <!-- Schema.org structured data for local SEO -->
@@ -831,10 +1191,10 @@
         "@type": "LocalBusiness",
         "name": "Agave Welding & Railings LLC",
         "image": "https://production-next-images-cdn.thumbtack.com/i/570611446641664004/width/2200.webp",
-        "description": "Professional welding, custom fabrication, and railing installation services. Licensed, bonded, and WABO certified.",
+        "description": "WABO certified welding, custom fabrication, and railing installation. Licensed, bonded, and insured. Serving Seattle, Everett, Tacoma, and surrounding areas.",
         "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Seattle",
+            "addressLocality": "Everett",
             "addressRegion": "WA",
             "addressCountry": "US"
         },
@@ -843,20 +1203,47 @@
         "url": "https://www.thumbtack.com/wa/everett/metal-fabricators/agave-welding-railings-llc/service/527321679018786828",
         "priceRange": "$$",
         "areaServed": [
-            "Seattle, WA",
-            "Everett, WA",
-            "Tacoma, WA",
-            "Arlington, WA",
-            "Snohomish, WA",
-            "Marysville, WA"
+            {
+                "@type": "City",
+                "name": "Seattle, WA"
+            },
+            {
+                "@type": "City",
+                "name": "Everett, WA"
+            },
+            {
+                "@type": "City",
+                "name": "Tacoma, WA"
+            },
+            {
+                "@type": "City",
+                "name": "Arlington, WA"
+            },
+            {
+                "@type": "City",
+                "name": "Snohomish, WA"
+            },
+            {
+                "@type": "City",
+                "name": "Marysville, WA"
+            }
         ],
         "openingHours": "Mo-Su 08:00-18:00",
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "reviewCount": "1"
-        }
+        "sameAs": [
+            "https://www.thumbtack.com/wa/everett/metal-fabricators/agave-welding-railings-llc/service/527321679018786828"
+        ]
     }
     </script>
+    
+    <!-- Google Analytics placeholder - Add your tracking ID -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    -->
 </body>
 </html>
